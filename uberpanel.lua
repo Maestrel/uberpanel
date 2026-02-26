@@ -34,6 +34,11 @@ end);
 
 -- Rendering function
 ashita.events.register('d3d_present', 'uberpanel_render', function()
+    -- Check if menu should be shown
+    if (not show_main_menu[1]) then
+        return;
+    end
+
     -- Start window
     -- Use imgui.ImGuiWindowFlags_AlwaysAutoResize if available, otherwise 64
     local flags = 64;
